@@ -22,12 +22,21 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--4bit", dest="four_bit", action="store_true", help="load in 4-bit to fit a 4 GB GPU")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    quant = None
+    if args.four_bit:
+        from transformers import BitsAndBytesConfig
+
+        quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, torch_dtype=torch.float16 if device == "cuda" else torch.float32, device_map=device
+        args.model,
+        torch_dtype=torch.float16 if device == "cuda" else torch.float32,
+        device_map=device,
+        quantization_config=quant,
     )
     if args.adapter:
         from peft import PeftModel
