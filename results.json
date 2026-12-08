@@ -13,18 +13,25 @@
     "macro_f1": 0.107,
     "grounded_query": 0.942
   },
-  "qwen0.8b-base-rubric": {
-    "n": 167,
-    "valid_json": 0.976,
-    "tool_acc": 0.563,
-    "macro_f1": 0.121,
-    "grounded_query": 0.276
-  },
   "qwen0.8b-local-lora": {
     "n": 167,
     "valid_json": 1.0,
     "tool_acc": 0.814,
     "macro_f1": 0.626,
     "grounded_query": 1.0
+  },
+  "qwen2b-base": {
+    "n": 167,
+    "valid_json": 0.976,
+    "tool_acc": 0.581,
+    "macro_f1": 0.131,
+    "grounded_query": 0.853
+  },
+  "qwen2b-base-rubric": {
+    "n": 167,
+    "valid_json": 0.994,
+    "tool_acc": 0.629,
+    "macro_f1": 0.333,
+    "grounded_query": 0.887
   }
 }
