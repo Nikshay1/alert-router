@@ -6,20 +6,6 @@
     "macro_f1": 0.691,
     "grounded_query": 0.0
   },
-  "qwen0.8b-base": {
-    "n": 167,
-    "valid_json": 0.725,
-    "tool_acc": 0.395,
-    "macro_f1": 0.107,
-    "grounded_query": 0.942
-  },
-  "qwen0.8b-local-lora": {
-    "n": 167,
-    "valid_json": 1.0,
-    "tool_acc": 0.814,
-    "macro_f1": 0.626,
-    "grounded_query": 1.0
-  },
   "qwen2b-base": {
     "n": 167,
     "valid_json": 0.976,
@@ -33,5 +19,19 @@
     "tool_acc": 0.629,
     "macro_f1": 0.333,
     "grounded_query": 0.887
+  },
+  "qwen0.8b-local-lora": {
+    "n": 167,
+    "valid_json": 1.0,
+    "tool_acc": 0.814,
+    "macro_f1": 0.626,
+    "grounded_query": 1.0
+  },
+  "qwen2b-adaption-v1": {
+    "n": 167,
+    "valid_json": 1.0,
+    "tool_acc": 0.713,
+    "macro_f1": 0.326,
+    "grounded_query": 0.958
   }
 }
