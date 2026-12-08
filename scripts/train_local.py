@@ -61,11 +61,13 @@ def main():
         random.Random(epoch).shuffle(examples)
         running = 0.0
         for i, (ids, labels) in enumerate(examples):
-            out = model(
-                input_ids=torch.tensor([ids], device="cuda"), labels=torch.tensor([labels], device="cuda")
-            )
-            (out.loss / args.grad_accum).backward()
-            running += out.loss.item()
+            # score only the completion: full-vocab logits over the whole prompt don't fit in 4 GB
+            n_target = sum(l != -100 for l in labels)
+            logits = model(input_ids=torch.tensor([ids], device="cuda"), logits_to_keep=n_target + 1).logits
+            target = torch.tensor([labels[-n_target:]], device="cuda")
+            loss = torch.nn.functional.cross_entropy(logits[0, :-1].float(), target[0])
+            (loss / args.grad_accum).backward()
+            running += loss.item()
             if (i + 1) % args.grad_accum == 0:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 opt.step()

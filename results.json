@@ -19,5 +19,12 @@
     "tool_acc": 0.563,
     "macro_f1": 0.121,
     "grounded_query": 0.276
+  },
+  "qwen0.8b-local-lora": {
+    "n": 167,
+    "valid_json": 1.0,
+    "tool_acc": 0.814,
+    "macro_f1": 0.626,
+    "grounded_query": 1.0
   }
 }
