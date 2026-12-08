@@ -41,13 +41,15 @@ def parse(raw):
 
 
 def grounded(pred, alert):
-    args = pred.get("args") or {}
+    args = pred.get("args")
+    # any argument value counts, so a model isn't penalised for naming the key "query" instead of "expr"
+    text = " ".join(map(str, args.values())) if isinstance(args, dict) else str(args or "")
     if pred["tool"] == "query_prometheus":
         metrics = {m for m in METRIC.findall(alert["expr"]) if m not in PROMQL_WORDS}
-        return any(m in str(args.get("expr", "")) for m in metrics)
+        return any(m in text for m in metrics)
     if pred["tool"] == "query_loki_logs":
         values = {v for k, v in alert["labels"].items() if k not in ("alertname", "severity")}
-        return any(v in str(args.get("logql", "")) for v in values)
+        return any(v in text for v in values)
     return None
 
 

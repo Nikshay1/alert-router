@@ -21,6 +21,7 @@ def main():
     ap.add_argument("--rubric", action="store_true")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--limit", type=int)
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -38,17 +39,21 @@ def main():
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(exist_ok=True)
     done = {json.loads(l)["id"] for l in out_path.open()} if out_path.exists() else set()
-    rows = [r for r in map(json.loads, (ROOT / "data" / "test.jsonl").open()) if r["id"] not in done]
+    rows = [r for r in map(json.loads, (ROOT / "data" / "test.jsonl").open()) if r["id"] not in done][: args.limit]
 
     with out_path.open("a") as out:
         for i, row in enumerate(rows):
             content = f"{rubric}\n\n{row['prompt']}" if rubric else row["prompt"]
-            ids = tok.apply_chat_template(
-                [{"role": "user", "content": content}], add_generation_prompt=True, return_tensors="pt"
+            inputs = tok.apply_chat_template(
+                [{"role": "user", "content": content}],
+                add_generation_prompt=True,
+                return_tensors="pt",
+                return_dict=True,
+                enable_thinking=False,
             ).to(device)
             with torch.no_grad():
-                gen = model.generate(ids, max_new_tokens=args.max_new_tokens, do_sample=False)
-            raw = tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True)
+                gen = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
+            raw = tok.decode(gen[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
             out.write(json.dumps({"id": row["id"], "raw": raw}) + "\n")
             out.flush()
             if i % 20 == 0:
