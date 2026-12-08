@@ -42,6 +42,9 @@ def main():
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, args.adapter)
+        loaded = sum(p.abs().sum().item() for n, p in model.named_parameters() if "lora_B" in n)
+        if loaded == 0:
+            raise SystemExit(f"adapter {args.adapter} matched no trained weights (module names differ?)")
     model.eval()
 
     rubric = (ROOT / "prompts" / "rubric.md").read_text() if args.rubric else ""
