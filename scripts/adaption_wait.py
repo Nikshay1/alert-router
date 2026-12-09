@@ -31,8 +31,14 @@ def main():
     out = ROOT / "runs" / run_id
     out.mkdir(parents=True, exist_ok=True)
     archive = out / "best-checkpoint.tgz"
-    client.autoscientist.with_streaming_response.download(run_id).__enter__().stream_to_file(archive)
-    with tarfile.open(archive) as tar:
+    if not archive.exists():
+        # write to .part first: an interrupted download must not look like a finished one
+        partial = archive.with_suffix(".part")
+        with client.autoscientist.with_streaming_response.download(run_id) as resp:
+            resp.stream_to_file(partial)
+        partial.rename(archive)
+    # Adaption sends gzip or zstd under the same .tgz name; "r:*" detects either
+    with tarfile.open(archive, "r:*") as tar:
         tar.extractall(out / "adapter", filter="data")
     print(f"unpacked to {out / 'adapter'}:", sorted(p.name for p in (out / "adapter").rglob("*")), flush=True)
 
