@@ -61,11 +61,13 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--batch", type=int, default=25)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--input", default="instances.jsonl", help="file under data/ to label")
+    ap.add_argument("--tag", default="", help="suffix for the output file, e.g. _external")
     args = ap.parse_args()
 
-    out_path = ROOT / "data" / f"labels_{args.labeler}.jsonl"
+    out_path = ROOT / "data" / f"labels_{args.labeler}{args.tag}.jsonl"
     done = {json.loads(l)["id"] for l in out_path.open()} if out_path.exists() else set()
-    todo = [json.loads(l) for l in (ROOT / "data" / "instances.jsonl").open()]
+    todo = [json.loads(l) for l in (ROOT / "data" / args.input).open()]
     todo = [a for a in todo if a["id"] not in done][: args.limit]
     batches = [todo[i : i + args.batch] for i in range(0, len(todo), args.batch)]
     print(f"{args.labeler}: {len(done)} done, {len(todo)} to label in {len(batches)} batches", flush=True)

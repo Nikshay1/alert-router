@@ -29,10 +29,13 @@ def route(alert):
 
 
 def main():
-    out = (ROOT / "preds").joinpath("keyword.jsonl")
+    import sys
+
+    test = sys.argv[1] if len(sys.argv) > 1 else "data/test.jsonl"
+    out = (ROOT / "preds").joinpath("keyword.jsonl" if test == "data/test.jsonl" else f"keyword_{pathlib.Path(test).stem}.jsonl")
     out.parent.mkdir(exist_ok=True)
     with out.open("w") as f:
-        for row in map(json.loads, (ROOT / "data" / "test.jsonl").open()):
+        for row in map(json.loads, (ROOT / test).open()):
             f.write(json.dumps({"id": row["id"], "raw": json.dumps({"tool": route(row["alert"])})}) + "\n")
     print(f"wrote {out}")
 

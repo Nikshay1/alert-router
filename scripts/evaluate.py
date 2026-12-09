@@ -1,6 +1,6 @@
 """Score prediction files against the held-out test set.
 
-usage: evaluate.py preds/keyword.jsonl preds/base.jsonl preds/tuned.jsonl ...
+usage: evaluate.py [--test data/test.jsonl] preds/keyword.jsonl preds/base.jsonl ...
 Each prediction line: {"id": ..., "raw": "<model output text>"}
 
 Metrics
@@ -78,16 +78,20 @@ def score(test, preds):
 
 
 def main():
-    test = {r["id"]: r for r in map(json.loads, (ROOT / "data" / "test.jsonl").open())}
+    args = sys.argv[1:]
+    test_path = ROOT / "data" / "test.jsonl"
+    if args[:1] == ["--test"]:
+        test_path, args = ROOT / args[1], args[2:]
+    test = {r["id"]: r for r in map(json.loads, test_path.open())}
     results = {}
-    for path in sys.argv[1:]:
+    for path in args:
         preds = {r["id"]: r["raw"] for r in map(json.loads, open(path))}
         results[pathlib.Path(path).stem] = score(test, preds)
     width = max(map(len, results)) + 2
     print("model".ljust(width) + "  valid_json  tool_acc  macro_f1  grounded_query")
     for name, m in results.items():
         print(name.ljust(width) + f"  {m['valid_json']:>10}  {m['tool_acc']:>8}  {m['macro_f1']:>8}  {str(m['grounded_query']):>14}")
-    (ROOT / "results.json").write_text(json.dumps(results, indent=2))
+    (ROOT / f"results_{test_path.stem}.json").write_text(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":

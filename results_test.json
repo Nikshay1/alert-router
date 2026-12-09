@@ -1,0 +1,16 @@
+{
+  "keyword": {
+    "n": 167,
+    "valid_json": 1.0,
+    "tool_acc": 0.778,
+    "macro_f1": 0.691,
+    "grounded_query": 0.0
+  },
+  "qwen2b-adaption-v3": {
+    "n": 167,
+    "valid_json": 1.0,
+    "tool_acc": 0.82,
+    "macro_f1": 0.712,
+    "grounded_query": 0.98
+  }
+}

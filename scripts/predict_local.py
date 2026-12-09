@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--test", default="data/test.jsonl")
     ap.add_argument("--4bit", dest="four_bit", action="store_true", help="load in 4-bit to fit a 4 GB GPU")
     args = ap.parse_args()
 
@@ -51,7 +52,7 @@ def main():
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(exist_ok=True)
     done = {json.loads(l)["id"] for l in out_path.open()} if out_path.exists() else set()
-    rows = [r for r in map(json.loads, (ROOT / "data" / "test.jsonl").open()) if r["id"] not in done][: args.limit]
+    rows = [r for r in map(json.loads, (ROOT / args.test).open()) if r["id"] not in done][: args.limit]
 
     with out_path.open("a") as out:
         for i, row in enumerate(rows):
