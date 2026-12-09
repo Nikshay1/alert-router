@@ -1,0 +1,37 @@
+{
+  "keyword_test_external": {
+    "n": 66,
+    "valid_json": 1.0,
+    "tool_acc": 0.621,
+    "macro_f1": 0.33,
+    "grounded_query": 0.0
+  },
+  "ext-qwen2b-base": {
+    "n": 66,
+    "valid_json": 0.97,
+    "tool_acc": 0.424,
+    "macro_f1": 0.171,
+    "grounded_query": 0.797
+  },
+  "ext-qwen2b-base-rubric": {
+    "n": 66,
+    "valid_json": 1.0,
+    "tool_acc": 0.591,
+    "macro_f1": 0.241,
+    "grounded_query": 0.852
+  },
+  "ext-qwen2b-adaption-v2": {
+    "n": 66,
+    "valid_json": 1.0,
+    "tool_acc": 0.803,
+    "macro_f1": 0.758,
+    "grounded_query": 1.0
+  },
+  "ext-qwen2b-adaption-v3": {
+    "n": 66,
+    "valid_json": 1.0,
+    "tool_acc": 0.818,
+    "macro_f1": 0.543,
+    "grounded_query": 1.0
+  }
+}
