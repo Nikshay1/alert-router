@@ -85,6 +85,8 @@ and LogQL queries that use a metric name or label value from the alert in front 
   rare tool was rendered 4 more times with fresh label values, and `make_variants.py` rewrote the queries in its
   answer to match. Logs alerts got one extra copy and metrics alerts none, for 2,184 training rows.
 
+- **Licenses.** The code and the adapter are Apache-2.0. The data files keep the licenses of their sources: awesome-prometheus-alerts rules are CC BY 4.0, kube-prometheus rules and the runbooks are Apache-2.0, and the external test set comes from the Loki, Tempo and Mimir repositories, which are AGPL-3.0.
+
 **We tested Adaption's augmentation and did not use it.** A 500-row same-domain augmentation run returned general
 Q&A about finance, WordPress and password resets, with no alerts in it. The sample is kept in `runs/augment-probe/`.
 
@@ -152,7 +154,7 @@ Every number above was measured with the base model loaded in 4-bit NF4 on a 4 G
 
 ## Reproduce
 
-The source repository has every step. Run these scripts from `scripts/` in order:
+[The source repository](https://github.com/Nikshay1/alert-router) has every step, with the labels, test sets and predictions. Run these scripts from `scripts/` in order:
 
 1. `extract_alerts.py` and `render_alerts.py` build the alerts.
 2. `label.py` labels them with each model.

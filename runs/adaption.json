@@ -24,6 +24,14 @@
       "iterations": 1,
       "lr": 0.0004,
       "epochs": 3
+    },
+    {
+      "id": "4b40a60c-7f47-45e9-8052-467080812e5b",
+      "model": "Qwen/Qwen3.5-2B",
+      "dataset_id": "80b9641b-e771-4203-ab37-01674df69d22",
+      "iterations": 1,
+      "lr": 0.0004,
+      "epochs": 5
     }
   ],
   "augment_probe_dataset_id": "883f3c9a-9d37-471c-9145-07b90ab5122a",
