@@ -33,5 +33,12 @@
     "tool_acc": 0.796,
     "macro_f1": 0.504,
     "grounded_query": 0.961
+  },
+  "qwen2b-adaption-v3": {
+    "n": 167,
+    "valid_json": 1.0,
+    "tool_acc": 0.82,
+    "macro_f1": 0.712,
+    "grounded_query": 0.98
   }
 }
