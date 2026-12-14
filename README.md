@@ -29,6 +29,8 @@ It chooses among seven tools: `query_prometheus`, `query_loki_logs`, `search_tem
 
 It was trained with Adaption's AutoScientist for the Adaptive Intelligence Challenge.
 
+The weights are on [Hugging Face](https://huggingface.co/Nikshay1/alert-router-qwen3.5-2b) and [Kaggle](https://www.kaggle.com/models/nikshay0/alert-router-qwen3-5-2b). The code, data and predictions are on [GitHub](https://github.com/Nikshay1/alert-router).
+
 ## Results
 
 Two test sets, neither used for training or for choosing the model.
@@ -78,7 +80,7 @@ and LogQL queries that use a metric name or label value from the alert in front 
   official [runbook](https://github.com/prometheus-operator/runbooks) diagnosis attached for the labellers.
 - **Rendering.** Each rule becomes a firing notification with concrete labels such as pod, instance and namespace.
   Label values match the rule's own matchers, and the value breaks the rule's threshold.
-- **Labels.** Claude Sonnet and OpenAI gpt-6.2-sol each labelled every alert against [a written rubric](prompts/rubric.md),
+- **Labels.** Claude Sonnet and OpenAI gpt-6.2-sol each labelled every alert against [a written rubric](https://github.com/Nikshay1/alert-router/blob/main/prompts/rubric.md),
   without seeing each other's answers. They agreed on the first tool for 80.6% of alerts and for 85.7% of the
   external set. Test sets keep only alerts where both agreed. Training uses Claude's labels.
 - **Rebalancing.** Only 16 of the 1,197 training rows were pyroscope alerts. Each training alert labelled with a
@@ -119,7 +121,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-2B")
 model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-2B", torch_dtype="auto", device_map="auto")
-model = PeftModel.from_pretrained(model, "<this repo>")
+model = PeftModel.from_pretrained(model, "Nikshay1/alert-router-qwen3.5-2b")
 
 system = (
     "You route Grafana alerts. Given a firing alert, reply with one JSON object: "
